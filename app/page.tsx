@@ -13,6 +13,8 @@ import InstallButton from "@/components/pwa-install";
 import { useAppHeight } from "@/hooks/use-mobile";
 import { useScheduleStore } from "@/src/stores/schedule-store";
 import {useMapStore} from "@/src/stores/map-store";
+import {useVenueStore} from "@/src/stores/venue-store";
+import {CommunityLabel, DayLabel} from "@/src/consts/filter";
 
 export default function Home() {
     useAppHeight();
@@ -27,6 +29,8 @@ export default function Home() {
 function HomeContent() {
     const searchParams = useSearchParams();
 
+    const venues = useVenueStore((state) => state.venues);
+
     const {fetchSchedules} = useScheduleStore();
     const {
         getLastKnownLocation,
@@ -36,11 +40,26 @@ function HomeContent() {
     } = useMapStore();
 
     useEffect(() => {
+        const communityType = searchParams.get("communityType");
+        const day = searchParams.get("day");
+        const venue = searchParams.get("venue");
+
+        const communityTypeLabel =
+            CommunityLabel.find((item) => item.value === communityType)?.label ?? communityType;
+        const dayLabel = DayLabel.find((item) => item.value === day)?.label;
+        const venueLabel = venues?.find((item) => item.id.toString() === venue)?.name;
+
+        document.title = [
+            "Mabar Badminton",
+            // communityTypeLabel,
+            dayLabel && `Hari ${dayLabel}`,
+            venueLabel && `di ${venueLabel}`,
+        ].filter(Boolean).join(" ");
+    }, [searchParams, venues]);
+
+    useEffect(() => {
         const query = searchParams.toString();
         const cachedLocation = getLastKnownLocation();
-
-        // Fetch right away: in-app browsers (Facebook, Threads) can leave
-        // geolocation pending forever, which used to block this call.
         void fetchSchedules(query, cachedLocation);
 
         if (cachedLocation) return;
