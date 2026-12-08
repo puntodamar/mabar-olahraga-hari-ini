@@ -56,7 +56,7 @@ export const getCommunities = async (
             image,
             community_type_id,
             community_types ( id, name ),
-            community_contacts ( whatsapp, instagram, tiktok )
+            community_contacts ( whatsapp, instagram, tiktok, threads, facebook )
         `, { count: "exact" })
         .order("name", { ascending: true });
 
@@ -98,7 +98,7 @@ export const createCommunity = async (payload: AdminCommunityInput) => {
 
     if (error) throw error;
 
-    if (contacts.whatsapp || contacts.instagram || contacts.tiktok) {
+    if (contacts.whatsapp || contacts.instagram || contacts.tiktok || contacts.threads || contacts.facebook) {
         const { error: contactError } = await supabaseAdmin
             .from("community_contacts")
             .insert({ community_id: data.id, ...contacts });
@@ -128,7 +128,7 @@ export const updateCommunity = async (id: number, payload: AdminCommunityInput) 
         .eq("community_id", id)
         .maybeSingle();
 
-    if (contacts.whatsapp || contacts.instagram || contacts.tiktok) {
+    if (contacts.whatsapp || contacts.instagram || contacts.tiktok || contacts.threads || contacts.facebook) {
         if (existing) {
             const { error: contactError } = await supabaseAdmin
                 .from("community_contacts")

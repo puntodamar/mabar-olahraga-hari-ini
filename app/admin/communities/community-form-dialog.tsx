@@ -62,6 +62,8 @@ function CommunityForm({
     const [whatsapp, setWhatsapp] = useState(community?.community_contacts?.whatsapp ?? "");
     const [instagram, setInstagram] = useState(community?.community_contacts?.instagram ?? "");
     const [tiktok, setTiktok] = useState(community?.community_contacts?.tiktok ?? "");
+    const [threads, setThreads] = useState(community?.community_contacts?.threads ?? "");
+    const [facebook, setFacebook] = useState(community?.community_contacts?.facebook ?? "");
 
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
@@ -98,9 +100,9 @@ function CommunityForm({
 
         if (
             !community &&
-            [whatsapp, instagram, tiktok].every((value) => value.trim() === "")
+            [whatsapp, instagram, tiktok, threads, facebook].every((value) => value.trim() === "")
         ) {
-            setError("Minimal satu kontak (WhatsApp/Instagram/TikTok) wajib diisi.");
+            setError("Minimal satu kontak (WhatsApp/Instagram/TikTok/Threads/Facebook) wajib diisi.");
             return;
         }
 
@@ -112,6 +114,8 @@ function CommunityForm({
                 whatsapp: whatsapp.trim() === "" ? null : whatsapp.trim(),
                 instagram: instagram.trim() === "" ? null : instagram.trim(),
                 tiktok: tiktok.trim() === "" ? null : tiktok.trim(),
+                threads: threads.trim() === "" ? null : threads.trim(),
+                facebook: facebook.trim() === "" ? null : facebook.trim(),
             },
         };
 
@@ -218,6 +222,26 @@ function CommunityForm({
                                 placeholder="username"
                                 value={tiktok}
                                 onChange={(event) => setTiktok(event.target.value)}
+                            />
+                        </Field>
+
+                        <Field>
+                            <FieldLabel htmlFor="threads">Threads</FieldLabel>
+                            <Input
+                                id="threads"
+                                placeholder="username"
+                                value={threads}
+                                onChange={(event) => setThreads(event.target.value)}
+                            />
+                        </Field>
+
+                        <Field>
+                            <FieldLabel htmlFor="facebook">Facebook</FieldLabel>
+                            <Input
+                                id="facebook"
+                                placeholder="username"
+                                value={facebook}
+                                onChange={(event) => setFacebook(event.target.value)}
                             />
                         </Field>
                     </div>

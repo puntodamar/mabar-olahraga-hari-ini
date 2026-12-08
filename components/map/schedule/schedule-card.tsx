@@ -125,6 +125,46 @@ export default function ScheduleCard({Schedule}: { Schedule: Schedule}) {
                                         </a>
                                     )}
 
+                                    {Schedule.community.contacts?.threads && (
+                                        <a
+                                            href={`https://www.threads.com/@${Schedule.community.contacts.threads}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex flex-row gap-x-2 items-center"
+                                        >
+                                            <Image
+                                                src="/images/icons/threads.svg"
+                                                width={16}
+                                                height={16}
+                                                alt="Threads"
+                                            />
+                                            <span
+                                                className="text-body text-xs md:text-base hover:underline text-nowrap line-clamp-1 text-ellipsis">
+                                                    {Schedule.community.contacts.threads}
+                                            </span>
+                                        </a>
+                                    )}
+
+                                    {Schedule.community.contacts?.facebook && (
+                                        <a
+                                            href={`https://www.facebook.com/${Schedule.community.contacts.facebook}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex flex-row gap-x-2 items-center"
+                                        >
+                                            <Image
+                                                src="/images/icons/facebook.svg"
+                                                width={16}
+                                                height={16}
+                                                alt="Facebook"
+                                            />
+                                            <span
+                                                className="text-body text-xs md:text-base hover:underline text-nowrap line-clamp-1 text-ellipsis">
+                                                    {Schedule.community.contacts.facebook}
+                                            </span>
+                                        </a>
+                                    )}
+
                                     {Schedule.community.contacts?.tiktok && (
                                         <a
                                             href={`https://www.tiktok.com/@${Schedule.community.contacts.tiktok}`}

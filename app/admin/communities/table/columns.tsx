@@ -57,6 +57,20 @@ export function getCommunityColumns(onEdit: (community: AdminCommunity) => void)
             )
         }),
 
+        columnHelper.accessor("community_contacts.threads", {
+            header: () => <div className={className}>Threads</div>,
+            cell: ({ row }) => (
+                <span>{row.original.community_contacts?.threads ?? "-"}</span>
+            )
+        }),
+
+        columnHelper.accessor("community_contacts.facebook", {
+            header: () => <div className={className}>Facebook</div>,
+            cell: ({ row }) => (
+                <span>{row.original.community_contacts?.facebook ?? "-"}</span>
+            )
+        }),
+
         columnHelper.display({
             id: "actions",
             header: () => <div className={cn(className, "text-center")}>Aksi</div>,
