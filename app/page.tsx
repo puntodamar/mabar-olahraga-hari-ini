@@ -28,9 +28,9 @@ export default function Home() {
 
 function HomeContent() {
     const searchParams = useSearchParams();
+    // const venues = useVenueStore((state) => state.venues);
 
-    const venues = useVenueStore((state) => state.venues);
-
+    const {venues} = useVenueStore();
     const {fetchSchedules} = useScheduleStore();
     const {
         getLastKnownLocation,
@@ -43,9 +43,7 @@ function HomeContent() {
         const communityType = searchParams.get("communityType");
         const day = searchParams.get("day");
         const venue = searchParams.get("venue");
-
-        const communityTypeLabel =
-            CommunityLabel.find((item) => item.value === communityType)?.label ?? communityType;
+        const communityTypeLabel = CommunityLabel.find((item) => item.value === communityType)?.label ?? communityType;
         const dayLabel = DayLabel.find((item) => item.value === day)?.label;
         const venueLabel = venues?.find((item) => item.id.toString() === venue)?.name;
 
