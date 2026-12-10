@@ -15,6 +15,28 @@ import Image from "next/image";
 import {Button} from "@/components/ui/button";
 import {Schedule} from "@/src/mappers/schedule-mapper";
 import { useVenueStore } from "@/src/stores/venue-store";
+import type { DBCommunityContact } from "@/src/types/DBCommunityContact";
+
+function CommunityContacts({ contacts }: { contacts: DBCommunityContact | null }) {
+    const links = [
+        { label: contacts?.whatsapp, href: contacts?.whatsapp ? `https://wa.me/${contacts.whatsapp}` : "", icon: "/images/icons/whatsapp.svg", alt: "WhatsApp" },
+        { label: contacts?.instagram, href: contacts?.instagram ? `https://www.instagram.com/${contacts.instagram}` : "", icon: "/images/icons/instagram.svg", alt: "Instagram" },
+        { label: contacts?.threads, href: contacts?.threads ? `https://www.threads.com/@${contacts.threads}` : "", icon: "/images/icons/threads.svg", alt: "Threads" },
+        { label: contacts?.facebook, href: contacts?.facebook ? `https://www.facebook.com/${contacts.facebook}` : "", icon: "/images/icons/facebook.svg", alt: "Facebook" },
+        { label: contacts?.tiktok, href: contacts?.tiktok ? `https://www.tiktok.com/@${contacts.tiktok}` : "", icon: "/images/icons/tiktok.svg", alt: "TikTok" },
+    ].filter((link) => link.href);
+
+    return (
+        <Item className="grid grid-cols-1 p-0">
+            {links.map(({ href, icon, alt, label }) => (
+                <a key={alt} href={href} target="_blank" rel="noopener noreferrer" className="flex flex-row gap-x-2 items-center">
+                    <Image src={icon} width={16} height={16} alt={alt} />
+                    <span className="text-body text-xs md:text-sm hover:underline text-nowrap line-clamp-1 text-ellipsis">{label}</span>
+                </a>
+            ))}
+        </Item>
+    );
+}
 
 
 export default function ScheduleCard({Schedule}: { Schedule: Schedule}) {
@@ -104,88 +126,7 @@ export default function ScheduleCard({Schedule}: { Schedule: Schedule}) {
                                         <ItemDescription className="text-body text-xs md:text-sm">{Schedule.gender}</ItemDescription>
                                     </ItemContent>
                                 </Item>
-                                <Item className="grid grid-cols-1 p-0">
-                                    {Schedule.community.contacts?.whatsapp && (
-                                        <a href={`https://wa.me/${Schedule.community.contacts?.whatsapp}`} target="_blank"
-                                           rel="noopener noreferrer" className="flex flex-row gap-x-2 items-center">
-                                            <Image src="/images/icons/whatsapp.svg" width={16} height={16} alt="WhatsApp"/>
-                                            <span
-                                                className="text-body hover:underline text-nowrap line-clamp-1 text-ellipsis">{Schedule.community.contacts?.whatsapp}</span>
-                                        </a>
-                                    )}
-
-                                    {Schedule.community.contacts?.instagram && (
-                                        <a href={`https://www.instagram.com/${Schedule.community.contacts?.instagram}`}
-                                           target="_blank" rel="noopener noreferrer"
-                                           className="flex flex-row gap-x-2 items-center">
-                                            <Image src="/images/icons/instagram.svg" width={16} height={16}
-                                                   alt="Instagram"/>
-                                            <span
-                                                className="text-body text-xs md:text-sm hover:underline text-nowrap line-clamp-1 text-ellipsis">{Schedule.community.contacts?.instagram}</span>
-                                        </a>
-                                    )}
-
-                                    {Schedule.community.contacts?.threads && (
-                                        <a
-                                            href={`https://www.threads.com/@${Schedule.community.contacts.threads}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex flex-row gap-x-2 items-center"
-                                        >
-                                            <Image
-                                                src="/images/icons/threads.svg"
-                                                width={16}
-                                                height={16}
-                                                alt="Threads"
-                                            />
-                                            <span
-                                                className="text-body text-xs md:text-base hover:underline text-nowrap line-clamp-1 text-ellipsis">
-                                                    {Schedule.community.contacts.threads}
-                                            </span>
-                                        </a>
-                                    )}
-
-                                    {Schedule.community.contacts?.facebook && (
-                                        <a
-                                            href={`https://www.facebook.com/${Schedule.community.contacts.facebook}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex flex-row gap-x-2 items-center"
-                                        >
-                                            <Image
-                                                src="/images/icons/facebook.svg"
-                                                width={16}
-                                                height={16}
-                                                alt="Facebook"
-                                            />
-                                            <span
-                                                className="text-body text-xs md:text-base hover:underline text-nowrap line-clamp-1 text-ellipsis">
-                                                    {Schedule.community.contacts.facebook}
-                                            </span>
-                                        </a>
-                                    )}
-
-                                    {Schedule.community.contacts?.tiktok && (
-                                        <a
-                                            href={`https://www.tiktok.com/@${Schedule.community.contacts.tiktok}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex flex-row gap-x-2 items-center"
-                                        >
-                                            <Image
-                                                src="/images/icons/tiktok.svg"
-                                                width={16}
-                                                height={16}
-                                                alt="TikTok"
-                                            />
-                                            <span
-                                                className="text-body text-xs md:text-base hover:underline text-nowrap line-clamp-1 text-ellipsis">
-                                                    {Schedule.community.contacts.tiktok}
-                                            </span>
-                                        </a>
-                                    )}
-
-                                </Item>
+                                <CommunityContacts contacts={Schedule.community.contacts} />
 
                             </ItemGroup>
 
