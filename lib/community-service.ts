@@ -154,3 +154,28 @@ export const updateCommunity = async (id: number, payload: AdminCommunityInput) 
 
     return data;
 };
+
+export const deleteCommunity = async (id: number) => {
+    const supabaseAdmin = getSupabaseAdmin();
+
+    const { error: schedulesError } = await supabaseAdmin
+        .from("schedules")
+        .delete()
+        .eq("community_id", id);
+
+    if (schedulesError) throw schedulesError;
+
+    const { error: contactsError } = await supabaseAdmin
+        .from("community_contacts")
+        .delete()
+        .eq("community_id", id);
+
+    if (contactsError) throw contactsError;
+
+    const { error } = await supabaseAdmin
+        .from("communities")
+        .delete()
+        .eq("id", id);
+
+    if (error) throw error;
+};

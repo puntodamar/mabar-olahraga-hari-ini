@@ -4,14 +4,17 @@ import { createColumnHelper } from "@tanstack/react-table";
 import { type DataTableFeatures } from "../../schedules/table/data-table-features";
 import { AdminCommunity } from "@/src/types/AdminCommunity";
 import { cn } from "@/lib/utils";
-import { ArrowUpDown, PencilIcon } from "lucide-react";
+import { ArrowUpDown, PencilIcon, Trash2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const columnHelper = createColumnHelper<DataTableFeatures, AdminCommunity>()
 
 const className = "font-bold text-white text-md";
 
-export function getCommunityColumns(onEdit: (community: AdminCommunity) => void) {
+export function getCommunityColumns(
+    onEdit: (community: AdminCommunity) => void,
+    onDelete: (community: AdminCommunity) => void
+) {
     return columnHelper.columns([
         columnHelper.accessor("name", {
             header: ({ column }) => {
@@ -76,7 +79,7 @@ export function getCommunityColumns(onEdit: (community: AdminCommunity) => void)
             header: () => <div className={cn(className, "text-center")}>Aksi</div>,
             cell: ({ row }) => {
                 return (
-                    <div className="flex justify-center">
+                    <div className="flex justify-center gap-1">
                         <Button
                             variant="ghost"
                             size="icon-sm"
@@ -85,6 +88,15 @@ export function getCommunityColumns(onEdit: (community: AdminCommunity) => void)
                         >
                             <PencilIcon />
                             <span className="sr-only">Ubah</span>
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                            onClick={() => onDelete(row.original)}
+                        >
+                            <Trash2Icon />
+                            <span className="sr-only">Hapus</span>
                         </Button>
                     </div>
                 )
